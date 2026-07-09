@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AP Macroeconomics Practice</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="topbar">
+      <div>
+        <p class="eyebrow">AP Macroeconomics</p>
+        <h1>选择题练习</h1>
+      </div>
+      <div class="stats" id="stats"></div>
+    </section>
+
+    <section class="controls" aria-label="练习筛选">
+      <label>Unit
+        <select id="unitFilter"></select>
+      </label>
+      <label>Topic
+        <select id="topicFilter"></select>
+      </label>
+      <div class="segmented" role="group" aria-label="练习模式">
+        <button id="orderedMode" class="active" type="button">顺序</button>
+        <button id="randomMode" type="button">随机限时</button>
+        <button id="wrongMode" type="button">错题本</button>
+        <button id="quizMode" type="button">5 题 Quiz</button>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <aside class="sidebar">
+        <div class="panel">
+          <h2>进度</h2>
+          <div class="progress-row"><span>当前题组</span><strong id="setCount">0</strong></div>
+          <div class="progress-row"><span>已答</span><strong id="answeredCount">0</strong></div>
+          <div class="progress-row"><span>错题本</span><strong id="wrongCount">0</strong></div>
+          <button id="clearWrong" type="button" class="secondary">清空错题本</button>
+        </div>
+        <div class="panel quiz-panel" id="quizPanel" hidden>
+          <h2 id="trainingTitle">限时训练</h2>
+          <div class="timer" id="timer">05:00</div>
+          <div class="progress-row"><span>得分</span><strong id="quizScore">0 / 0</strong></div>
+          <button id="finishQuiz" type="button" class="secondary">交卷</button>
+        </div>
+      </aside>
+
+      <section class="question-area" aria-live="polite">
+        <div id="emptyState" class="empty" hidden>当前筛选下没有可练习题，可能都在待人工确认清单里。</div>
+        <article class="question-card" id="questionCard">
+          <div class="question-meta" id="questionMeta"></div>
+          <h2 id="stem"></h2>
+          <div class="question-media" id="questionMedia"></div>
+          <div class="options" id="options"></div>
+          <div class="actions">
+            <button id="prevQuestion" type="button" class="secondary">上一题</button>
+            <button id="nextQuestion" type="button">下一题</button>
+          </div>
+          <section class="answer-panel" id="answerPanel" hidden>
+            <h3 id="answerTitle"></h3>
+            <p id="analysis"></p>
+            <div id="wrongNotes"></div>
+            <dl id="framework"></dl>
+          </section>
+        </article>
+      </section>
+    </section>
+  </main>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

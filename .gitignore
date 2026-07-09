@@ -1,0 +1,12 @@
+.DS_Store
+__pycache__/
+output/
+tmp/
+tools/node_modules
+tools/__pycache__/
+*.inspect.ndjson
+*_预览.png
+*_说明预览.png
+*_图像预览.png
+*.m4a
+ap_macro_matching_game.html
