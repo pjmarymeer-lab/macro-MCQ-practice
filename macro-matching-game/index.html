@@ -1,0 +1,1343 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AP Macroeconomics Key Concept Matching Game</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f4f1ec;
+      --ink: #17202a;
+      --muted: #6b706b;
+      --line: #d8d0c7;
+      --panel: #ffffff;
+      --accent: #697f86;
+      --accent-soft: #e7eeee;
+      --gold: #9a7458;
+      --gold-soft: #f3e8dc;
+      --good: #607b65;
+      --bad: #a35f5b;
+      --bad-soft: #f2ddda;
+      --shadow: 0 12px 30px rgba(23, 32, 42, 0.08);
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        linear-gradient(90deg, rgba(105, 127, 134, 0.08) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(154, 116, 88, 0.07) 1px, transparent 1px),
+        var(--bg);
+      background-size: 48px 48px;
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .app {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: minmax(230px, 280px) 1fr;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 18px;
+      background: #4c6268;
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow: auto;
+    }
+
+    .brand {
+      display: grid;
+      gap: 5px;
+      padding: 4px 2px 8px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 22px;
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .brand span {
+      color: #b8ccd0;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .unit-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .unit-tab {
+      width: 100%;
+      min-height: 64px;
+      padding: 10px 11px;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.06);
+      color: #f8fafc;
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .unit-tab:hover,
+    .unit-tab.active {
+      background: #f8fafc;
+      color: #344a50;
+    }
+
+    .unit-number {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.14);
+      font-weight: 800;
+    }
+
+    .unit-tab.active .unit-number,
+    .unit-tab:hover .unit-number {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .unit-name {
+      font-size: 14px;
+      font-weight: 750;
+      line-height: 1.18;
+    }
+
+    .unit-count {
+      color: #b8ccd0;
+      font-size: 12px;
+      margin-top: 4px;
+    }
+
+    .unit-tab.active .unit-count,
+    .unit-tab:hover .unit-count {
+      color: var(--muted);
+    }
+
+    .main {
+      min-width: 0;
+      padding: 22px;
+      display: grid;
+      gap: 16px;
+      align-content: start;
+    }
+
+    .topbar {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .unit-heading {
+      display: grid;
+      gap: 6px;
+    }
+
+    .unit-heading h2 {
+      margin: 0;
+      font-size: clamp(23px, 2.8vw, 36px);
+      line-height: 1.06;
+      letter-spacing: 0;
+    }
+
+    .unit-heading p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .topic-filter {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      min-width: 0;
+      flex: 1 1 560px;
+    }
+
+    .chip {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 999px;
+      min-height: 34px;
+      padding: 7px 11px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .chip.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .icon-button {
+      min-height: 38px;
+      min-width: 42px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+      display: inline-grid;
+      place-items: center;
+      padding: 8px 10px;
+      font-weight: 800;
+    }
+
+    .icon-button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .icon-button.active {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: #6f523e;
+    }
+
+    .scorebar {
+      min-height: 42px;
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 12px;
+      align-items: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .timer {
+      min-width: 74px;
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+    }
+
+    .meter {
+      height: 11px;
+      border-radius: 999px;
+      background: #edf0e9;
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+
+    .meter span {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #8aa196, #c7a58b);
+      transition: width 180ms ease;
+    }
+
+    .board {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(220px, 0.95fr) minmax(280px, 1.4fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .connection-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .connection-layer line {
+      stroke-linecap: round;
+      stroke-width: 5;
+      opacity: 0.38;
+      filter: drop-shadow(0 2px 5px rgba(23, 32, 42, 0.16));
+    }
+
+    .connection-layer .correct-line {
+      stroke: var(--good);
+    }
+
+    .connection-layer .wrong-line {
+      stroke: var(--bad);
+      stroke-dasharray: 10 8;
+    }
+
+    .feedback {
+      position: fixed;
+      left: 50%;
+      top: 24px;
+      z-index: 20;
+      min-width: min(330px, calc(100vw - 32px));
+      padding: 13px 18px;
+      border-radius: var(--radius);
+      box-shadow: 0 16px 44px rgba(23, 32, 42, 0.18);
+      color: #fff;
+      font-size: 18px;
+      font-weight: 850;
+      text-align: center;
+      transform: translate(-50%, -18px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+
+    .feedback.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .feedback.success {
+      background: #607b65;
+    }
+
+    .feedback.error {
+      background: #a35f5b;
+    }
+
+    .column {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 14px;
+      display: grid;
+      gap: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .column-title {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+      text-transform: uppercase;
+      font-weight: 800;
+    }
+
+    .cards {
+      display: grid;
+      gap: 8px;
+    }
+
+    .card {
+      width: 100%;
+      min-height: 58px;
+      border: 1px solid rgba(89, 91, 83, 0.2);
+      border-radius: var(--radius);
+      background: var(--card-bg, #fff);
+      color: var(--ink);
+      cursor: pointer;
+      text-align: left;
+      padding: 10px 11px;
+      display: grid;
+      gap: 5px;
+      box-shadow: 0 6px 16px rgba(23, 32, 42, 0.06);
+      transition: transform 120ms ease, border-color 120ms ease, background 120ms ease, opacity 180ms ease;
+    }
+
+    .card:hover {
+      transform: translateY(-1px);
+      border-color: #98a99c;
+    }
+
+    .card.selected {
+      border-color: #3f5960;
+      box-shadow: 0 0 0 3px rgba(105, 127, 134, 0.28), 0 8px 18px rgba(23, 32, 42, 0.08);
+    }
+
+    .card.solving {
+      border-color: var(--good);
+      opacity: 0.42;
+      transform: scale(0.98);
+    }
+
+    .card.wrong {
+      border-color: var(--bad);
+      background: var(--bad-soft);
+    }
+
+    .card:disabled {
+      cursor: default;
+    }
+
+    .term {
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.22;
+      overflow-wrap: anywhere;
+    }
+
+    .definition {
+      font-size: 14px;
+      line-height: 1.38;
+      overflow-wrap: anywhere;
+    }
+
+    .topic {
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    dialog {
+      width: min(900px, calc(100vw - 28px));
+      max-height: min(760px, calc(100vh - 28px));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 24px 80px rgba(23, 32, 42, 0.24);
+      padding: 0;
+    }
+
+    dialog::backdrop {
+      background: rgba(18, 51, 58, 0.45);
+    }
+
+    .modal-head {
+      position: sticky;
+      top: 0;
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .modal-head h3 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .answer-key {
+      padding: 14px 16px 18px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .answer-row {
+      display: grid;
+      gap: 4px;
+      border-bottom: 1px solid #edf0e9;
+      padding-bottom: 10px;
+    }
+
+    .answer-row strong {
+      color: var(--accent);
+    }
+
+    @media (max-width: 900px) {
+      .app {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: static;
+        height: auto;
+      }
+
+      .unit-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .main {
+        padding: 14px;
+      }
+
+      .board {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .unit-list {
+        grid-template-columns: 1fr;
+      }
+
+      .toolbar,
+      .scorebar {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+
+      .actions {
+        justify-content: stretch;
+      }
+
+      .icon-button {
+        flex: 1 1 auto;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .sidebar,
+      .toolbar,
+      .scorebar,
+      dialog {
+        display: none;
+      }
+
+      .app,
+      .main,
+      .board {
+        display: block;
+      }
+
+      .topbar,
+      .column {
+        box-shadow: none;
+        border: 1px solid #bbb;
+        break-inside: avoid;
+        margin-bottom: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <h1>AP Macro Match</h1>
+        <span>Core concepts in Course and Exam Description order.</span>
+      </div>
+      <div class="unit-list" id="unitList"></div>
+    </aside>
+
+    <main class="main">
+      <section class="topbar">
+        <div class="unit-heading">
+          <h2 id="unitTitle"></h2>
+          <p id="unitSubtitle"></p>
+        </div>
+        <div class="toolbar">
+          <div class="topic-filter" id="topicFilter"></div>
+          <div class="actions">
+            <button class="icon-button" id="shuffleBtn" title="Shuffle definitions" aria-label="Shuffle definitions">Mix</button>
+            <button class="icon-button" id="resetBtn" title="Reset current board" aria-label="Reset current board">Reset</button>
+            <button class="icon-button" id="musicBtn" title="Toggle background music" aria-label="Toggle background music">Music</button>
+            <button class="icon-button primary" id="answerBtn" title="Show answer key" aria-label="Show answer key">Key</button>
+          </div>
+        </div>
+        <div class="scorebar">
+          <div class="meter" aria-hidden="true"><span id="meterFill"></span></div>
+          <strong class="timer" id="timerText">00:00</strong>
+          <strong id="scoreText"></strong>
+        </div>
+      </section>
+
+      <section class="board" id="gameBoard">
+        <svg class="connection-layer" id="connectionLayer" aria-hidden="true"></svg>
+        <div class="column">
+          <h3 class="column-title">Terms</h3>
+          <div class="cards" id="termCards"></div>
+        </div>
+        <div class="column">
+          <h3 class="column-title">Definitions</h3>
+          <div class="cards" id="definitionCards"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <audio id="bgMusic" src="croatian_rhapsody.m4a" loop preload="auto"></audio>
+
+  <dialog id="answerDialog">
+    <div class="modal-head">
+      <h3 id="answerTitle"></h3>
+      <button class="icon-button" id="closeDialog" title="Close" aria-label="Close answer key">Close</button>
+    </div>
+    <div class="answer-key" id="answerKey"></div>
+  </dialog>
+
+  <script>
+    const units = [
+      {
+        id: 1,
+        title: "Unit 1: Basic Economic Concepts",
+        subtitle: "Scarcity, PPC, trade, demand, supply, and market equilibrium.",
+        topics: [
+          "1.1 Scarcity",
+          "1.2 Opportunity Cost and the PPC",
+          "1.3 Comparative Advantage and Gains from Trade",
+          "1.4 Demand",
+          "1.5 Supply",
+          "1.6 Market Equilibrium"
+        ],
+        terms: [
+          ["1.1 Scarcity", "Scarcity", "The basic economic problem that wants and needs exceed available resources."],
+          ["1.1 Scarcity", "Economic resources", "The scarce inputs used to produce goods and services: land, labor, capital, and entrepreneurship."],
+          ["1.1 Scarcity", "Land", "Natural resources used in production, including physical land, minerals, oil, timber, and raw materials."],
+          ["1.1 Scarcity", "Labor", "Human effort, skill, and ability used to produce goods and services."],
+          ["1.1 Scarcity", "Capital", "Tools, machines, factories, buildings, and human know-how used to produce output."],
+          ["1.1 Scarcity", "Entrepreneurship", "The ability to take risks and combine resources in new ways to produce goods or services."],
+          ["1.1 Scarcity", "Ceteris paribus", "The assumption that all other variables are held constant while one relationship is studied."],
+          ["1.2 Opportunity Cost and the PPC", "Opportunity cost", "The value of the next-best alternative given up when a choice is made."],
+          ["1.2 Opportunity Cost and the PPC", "Trade-off", "An alternative use of a scarce resource that must be sacrificed when a choice is made."],
+          ["1.2 Opportunity Cost and the PPC", "Production possibilities curve", "A model showing all possible combinations of two goods that can be produced with available resources and technology."],
+          ["1.2 Opportunity Cost and the PPC", "Productive efficiency", "Production with the least waste, represented by points on the PPC."],
+          ["1.2 Opportunity Cost and the PPC", "Underutilized resources", "Resources are not fully employed, represented by points inside the PPC."],
+          ["1.2 Opportunity Cost and the PPC", "Law of increasing opportunity cost", "As more of one good is produced, increasing amounts of the other good must be given up."],
+          ["1.2 Opportunity Cost and the PPC", "Economic growth", "An increase in an economy's productive capacity, shown by an outward shift of the PPC."],
+          ["1.3 Comparative Advantage and Gains from Trade", "Absolute advantage", "The ability to produce more output with the same resources, or the same output with fewer resources."],
+          ["1.3 Comparative Advantage and Gains from Trade", "Comparative advantage", "The ability to produce a good or service at a lower opportunity cost than another producer."],
+          ["1.3 Comparative Advantage and Gains from Trade", "Specialization", "Focusing production on the good or service for which a producer has comparative advantage."],
+          ["1.3 Comparative Advantage and Gains from Trade", "Terms of trade", "The rate at which two goods are exchanged; mutually beneficial terms lie between opportunity costs."],
+          ["1.4 Demand", "Demand", "The willingness and ability of consumers to buy different quantities at different prices."],
+          ["1.4 Demand", "Law of demand", "Price and quantity demanded move inversely, creating a downward-sloping demand curve."],
+          ["1.4 Demand", "Quantity demanded", "The amount consumers are willing and able to buy at a specific price."],
+          ["1.4 Demand", "Determinants of demand", "Non-price factors that shift demand, such as income, tastes, expectations, population, and prices of related goods."],
+          ["1.5 Supply", "Supply", "The willingness and ability of producers to sell different quantities at different prices."],
+          ["1.5 Supply", "Law of supply", "Price and quantity supplied move directly, creating an upward-sloping supply curve."],
+          ["1.5 Supply", "Quantity supplied", "The amount producers are willing and able to sell at a specific price."],
+          ["1.5 Supply", "Determinants of supply", "Non-price factors that shift supply, such as input costs, technology, taxes, regulations, competition, and expectations."],
+          ["1.6 Market Equilibrium", "Market equilibrium", "The condition where quantity demanded equals quantity supplied."],
+          ["1.6 Market Equilibrium", "Equilibrium price", "The market-clearing price at which there is no shortage or surplus."],
+          ["1.6 Market Equilibrium", "Equilibrium quantity", "The quantity bought and sold where demand and supply intersect."],
+          ["1.6 Market Equilibrium", "Disequilibrium", "A market condition where quantity demanded and quantity supplied are not equal."],
+          ["1.6 Market Equilibrium", "Shortage", "A disequilibrium condition where quantity demanded is greater than quantity supplied."],
+          ["1.6 Market Equilibrium", "Surplus", "A disequilibrium condition where quantity supplied is greater than quantity demanded."]
+        ]
+      },
+      {
+        id: 2,
+        title: "Unit 2: Economic Indicators and the Business Cycle",
+        subtitle: "GDP, unemployment, inflation, real values, and business-cycle phases.",
+        topics: [
+          "2.1 Circular Flow and GDP",
+          "2.2 Limitations of GDP",
+          "2.3 Unemployment",
+          "2.4 Price Indices and Inflation",
+          "2.5 Costs of Inflation",
+          "2.6 Real v. Nominal GDP",
+          "2.7 Business Cycles"
+        ],
+        terms: [
+          ["2.1 Circular Flow and GDP", "Circular flow model", "A model showing how households, firms, government, and the rest of the world exchange resources, products, income, and spending."],
+          ["2.1 Circular Flow and GDP", "Product market", "The market in which final goods and services are bought and sold."],
+          ["2.1 Circular Flow and GDP", "Factor market", "The market in which land, labor, capital, and entrepreneurship are bought and sold."],
+          ["2.1 Circular Flow and GDP", "Gross domestic product", "The market value of all final goods and services produced within a country in a given period."],
+          ["2.1 Circular Flow and GDP", "Final goods and services", "Output purchased for final use rather than for resale or further production."],
+          ["2.1 Circular Flow and GDP", "Intermediate goods", "Goods used as inputs in the production of other goods and excluded from GDP to avoid double counting."],
+          ["2.1 Circular Flow and GDP", "Expenditure approach", "A GDP calculation that adds spending on final output: C + I + G + Xn."],
+          ["2.1 Circular Flow and GDP", "Income approach", "A GDP calculation that adds income earned in production, including rent, wages, interest, and profit."],
+          ["2.1 Circular Flow and GDP", "Value-added approach", "A GDP calculation that sums the value added at each stage of production."],
+          ["2.1 Circular Flow and GDP", "Consumption", "Household purchases of goods and services."],
+          ["2.1 Circular Flow and GDP", "Investment", "Purchases of new physical capital, new construction, inventories, and replacement capital."],
+          ["2.1 Circular Flow and GDP", "Government purchases", "Government spending on goods and services produced in the economy."],
+          ["2.1 Circular Flow and GDP", "Net exports", "Exports minus imports; also called the balance of trade."],
+          ["2.1 Circular Flow and GDP", "Exports", "Domestically produced goods and services sold to buyers in other countries."],
+          ["2.1 Circular Flow and GDP", "Imports", "Goods and services produced abroad and purchased domestically."],
+          ["2.2 Limitations of GDP", "Limitations of GDP", "GDP measures production but misses some well-being factors, nonmarket activity, underground activity, distribution, and environmental costs."],
+          ["2.2 Limitations of GDP", "Nonmarket transaction", "Production that creates value but is not bought or sold in a recorded market."],
+          ["2.2 Limitations of GDP", "Underground economy", "Unreported or illegal production that is not counted in official GDP."],
+          ["2.3 Unemployment", "Labor force", "The employed plus the unemployed in the civilian working-age population."],
+          ["2.3 Unemployment", "Unemployment", "Being jobless while actively looking for work."],
+          ["2.3 Unemployment", "Unemployment rate", "The percentage of the labor force that is unemployed."],
+          ["2.3 Unemployment", "Labor force participation rate", "The labor force divided by the civilian working-age population, multiplied by 100."],
+          ["2.3 Unemployment", "Frictional unemployment", "Short-term unemployment that occurs as workers search for jobs or enter the labor force."],
+          ["2.3 Unemployment", "Structural unemployment", "Unemployment caused by a mismatch between workers' skills or locations and available jobs."],
+          ["2.3 Unemployment", "Cyclical unemployment", "Unemployment caused by downturns in the business cycle."],
+          ["2.3 Unemployment", "Natural rate of unemployment", "The unemployment rate when cyclical unemployment is zero; frictional plus structural unemployment."],
+          ["2.3 Unemployment", "Discouraged worker", "A person available for work who has stopped looking and is not counted as unemployed."],
+          ["2.4 Price Indices and Inflation", "Consumer price index", "A price index based on the cost of a fixed market basket of consumer goods and services."],
+          ["2.4 Price Indices and Inflation", "Inflation", "An increase in the overall price level."],
+          ["2.4 Price Indices and Inflation", "Deflation", "A decrease in the overall price level."],
+          ["2.4 Price Indices and Inflation", "Disinflation", "A decrease in the inflation rate."],
+          ["2.4 Price Indices and Inflation", "Inflation rate", "The percentage change in the overall price level or CPI."],
+          ["2.4 Price Indices and Inflation", "Real variables", "Variables adjusted for inflation, such as real wages, real income, and real GDP."],
+          ["2.4 Price Indices and Inflation", "Substitution bias", "A CPI problem that can overstate inflation because consumers substitute away from goods that become relatively expensive."],
+          ["2.5 Costs of Inflation", "Redistribution effect of inflation", "Unexpected inflation transfers purchasing power between groups, often from lenders to borrowers."],
+          ["2.6 Real v. Nominal GDP", "Nominal GDP", "GDP measured using current-year prices."],
+          ["2.6 Real v. Nominal GDP", "Real GDP", "GDP measured using base-year prices to remove the effect of inflation."],
+          ["2.6 Real v. Nominal GDP", "GDP deflator", "A price index used to convert nominal GDP to real GDP."],
+          ["2.7 Business Cycles", "Business cycle", "The recurring expansion and contraction of aggregate output and employment."],
+          ["2.7 Business Cycles", "Expansion", "A phase of the business cycle when real GDP is rising."],
+          ["2.7 Business Cycles", "Recession", "A phase of the business cycle when real GDP is falling."],
+          ["2.7 Business Cycles", "Peak", "The turning point where expansion ends and recession begins."],
+          ["2.7 Business Cycles", "Trough", "The turning point where recession ends and expansion begins."],
+          ["2.7 Business Cycles", "Output gap", "The difference between actual real GDP and potential real GDP."],
+          ["2.7 Business Cycles", "Potential GDP", "The level of output produced at full employment; also called full-employment output."]
+        ]
+      },
+      {
+        id: 3,
+        title: "Unit 3: National Income and Price Determination",
+        subtitle: "AD-AS, multipliers, short-run and long-run adjustment, and fiscal policy.",
+        topics: [
+          "3.1 Aggregate Demand",
+          "3.2 Multipliers",
+          "3.3 Short-Run Aggregate Supply",
+          "3.4 Long-Run Aggregate Supply",
+          "3.5 AD-AS Equilibrium",
+          "3.6 Short-Run Changes in AD-AS",
+          "3.7 Long-Run Self-Adjustment",
+          "3.8 Fiscal Policy",
+          "3.9 Automatic Stabilizers"
+        ],
+        terms: [
+          ["3.1 Aggregate Demand", "Aggregate demand", "The total demand for an economy's output at different price levels from households, firms, government, and the rest of the world."],
+          ["3.1 Aggregate Demand", "Components of AD", "Consumption, investment, government spending, and net exports."],
+          ["3.1 Aggregate Demand", "Real wealth effect", "As the price level rises, purchasing power falls and quantity of aggregate output demanded falls."],
+          ["3.1 Aggregate Demand", "Interest rate effect", "A higher price level raises nominal interest rates and reduces interest-sensitive spending, especially investment."],
+          ["3.1 Aggregate Demand", "Foreign trade effect", "A higher domestic price level or interest-rate change can reduce net exports by changing relative prices or currency values."],
+          ["3.2 Multipliers", "Multiplier effect", "An initial change in spending causes a larger total change in aggregate demand and real GDP."],
+          ["3.2 Multipliers", "Marginal propensity to consume", "The change in consumption divided by the change in disposable income."],
+          ["3.2 Multipliers", "Marginal propensity to save", "The change in saving divided by the change in disposable income."],
+          ["3.2 Multipliers", "Expenditure multiplier", "The total change in spending from an initial spending change; equal to 1/MPS in the simple model."],
+          ["3.2 Multipliers", "Tax multiplier", "The total change in aggregate demand caused by a change in taxes."],
+          ["3.3 Short-Run Aggregate Supply", "Short run", "A period when wages and other input prices do not fully adjust to changes in the price level."],
+          ["3.3 Short-Run Aggregate Supply", "Short-run aggregate supply", "The relationship between the price level and real output supplied when input prices are sticky."],
+          ["3.3 Short-Run Aggregate Supply", "Sticky wages and prices", "Wages and other input prices that do not immediately adjust to changes in the price level."],
+          ["3.4 Long-Run Aggregate Supply", "Long run", "A period when wages and other input prices fully adjust to changes in the price level."],
+          ["3.4 Long-Run Aggregate Supply", "Long-run aggregate supply", "The level of output produced when the economy fully employs its resources, independent of the price level."],
+          ["3.5 AD-AS Equilibrium", "AD-AS equilibrium", "The price level and real GDP where aggregate demand equals short-run aggregate supply."],
+          ["3.5 AD-AS Equilibrium", "Short-run equilibrium", "The current AD-SRAS intersection, which may be below, at, or above full-employment output."],
+          ["3.5 AD-AS Equilibrium", "Long-run equilibrium", "The point where AD, SRAS, and LRAS intersect at full-employment output."],
+          ["3.5 AD-AS Equilibrium", "Recessionary gap", "A situation where actual output is below full-employment output."],
+          ["3.5 AD-AS Equilibrium", "Inflationary gap", "A situation where actual output is above full-employment output."],
+          ["3.6 Short-Run Changes in AD-AS", "Demand shock", "An outside event that shifts aggregate demand."],
+          ["3.6 Short-Run Changes in AD-AS", "Supply shock", "An outside event that shifts short-run aggregate supply."],
+          ["3.6 Short-Run Changes in AD-AS", "Demand-pull inflation", "Inflation caused by an increase in aggregate demand."],
+          ["3.6 Short-Run Changes in AD-AS", "Cost-push inflation", "Inflation caused by a decrease in short-run aggregate supply."],
+          ["3.7 Long-Run Self-Adjustment", "Long-run self-adjustment", "Wages and input prices adjust over time, shifting SRAS until the economy returns to full-employment output."],
+          ["3.8 Fiscal Policy", "Fiscal policy", "Government policy that stabilizes the economy by changing taxes, government purchases, or transfers."],
+          ["3.8 Fiscal Policy", "Expansionary fiscal policy", "Policy used to increase aggregate demand, typically higher government spending, higher transfers, or lower taxes."],
+          ["3.8 Fiscal Policy", "Contractionary fiscal policy", "Policy used to decrease aggregate demand, typically lower government spending, lower transfers, or higher taxes."],
+          ["3.8 Fiscal Policy", "Disposable income", "Income available for consumption or saving after taxes."],
+          ["3.8 Fiscal Policy", "Policy lag", "The delay in recognizing a problem, deciding on a policy, and having that policy affect the economy."],
+          ["3.9 Automatic Stabilizers", "Automatic stabilizers", "Tax and transfer systems that moderate the business cycle without new discretionary policy."],
+          ["3.9 Automatic Stabilizers", "Transfer payments", "Government payments to households or firms that are not made in exchange for current goods or services."],
+          ["3.9 Automatic Stabilizers", "Taxes", "Required payments to government that reduce disposable income and fund government activity."]
+        ]
+      },
+      {
+        id: 4,
+        title: "Unit 4: Financial Sector",
+        subtitle: "Financial assets, money, banking, monetary policy, money markets, and loanable funds.",
+        topics: [
+          "4.1 Financial Assets",
+          "4.2 Nominal v. Real Interest Rates",
+          "4.3 Definition, Measurement, and Functions of Money",
+          "4.4 Banking and Money Supply",
+          "4.5 The Money Market",
+          "4.6 Monetary Policy",
+          "4.7 Loanable Funds Market"
+        ],
+        terms: [
+          ["4.1 Financial Assets", "Financial asset", "A paper or electronic claim that stores wealth, such as money, stocks, or bonds."],
+          ["4.1 Financial Assets", "Liquidity", "The ease with which an asset can be converted into money."],
+          ["4.1 Financial Assets", "Rate of return", "The profit from an investment expressed as a percentage of the amount invested."],
+          ["4.1 Financial Assets", "Risk", "The chance that an investment may lose some or all of its value."],
+          ["4.1 Financial Assets", "Bond", "A certificate of debt issued by a government or business promising principal and interest payments."],
+          ["4.1 Financial Assets", "Stock", "A share of ownership in a corporation."],
+          ["4.1 Financial Assets", "Bond prices and interest rates", "Previously issued bond prices and interest rates move in opposite directions."],
+          ["4.2 Nominal v. Real Interest Rates", "Nominal interest rate", "The interest rate paid on a loan or asset before adjusting for inflation."],
+          ["4.2 Nominal v. Real Interest Rates", "Real interest rate", "The nominal interest rate minus the actual inflation rate."],
+          ["4.2 Nominal v. Real Interest Rates", "Expected inflation", "The inflation rate borrowers and lenders anticipate when setting nominal interest rates."],
+          ["4.3 Definition, Measurement, and Functions of Money", "Money", "Anything generally accepted as a medium of exchange, store of value, and unit of account."],
+          ["4.3 Definition, Measurement, and Functions of Money", "Medium of exchange", "A function of money that allows it to be used to buy goods and services."],
+          ["4.3 Definition, Measurement, and Functions of Money", "Store of value", "A function of money that allows purchasing power to be held over time."],
+          ["4.3 Definition, Measurement, and Functions of Money", "Unit of account", "A function of money that provides a common measure of value."],
+          ["4.3 Definition, Measurement, and Functions of Money", "Currency in circulation", "Cash held by households, businesses, and government rather than by banks."],
+          ["4.3 Definition, Measurement, and Functions of Money", "Demand deposit", "A checking account balance that can be used directly for payments."],
+          ["4.3 Definition, Measurement, and Functions of Money", "Money supply", "The quantity of money available in the economy, commonly including currency and demand deposits."],
+          ["4.3 Definition, Measurement, and Functions of Money", "Monetary base", "Currency in circulation plus bank reserves."],
+          ["4.4 Banking and Money Supply", "Bank", "A firm that accepts deposits, holds reserves, and makes loans."],
+          ["4.4 Banking and Money Supply", "Bank reserves", "Currency held in a bank vault or deposited with the central bank."],
+          ["4.4 Banking and Money Supply", "Required reserves", "The portion of demand deposits banks must hold and cannot lend."],
+          ["4.4 Banking and Money Supply", "Excess reserves", "Reserves beyond required reserves that banks can lend."],
+          ["4.4 Banking and Money Supply", "Required reserve ratio", "The percentage of demand deposits that banks must keep as reserves."],
+          ["4.4 Banking and Money Supply", "Fractional reserve banking", "A system in which banks hold part of deposits as reserves and lend the rest."],
+          ["4.4 Banking and Money Supply", "Money multiplier", "The maximum ratio of new money created from an initial change in reserves; the reciprocal of the reserve ratio."],
+          ["4.4 Banking and Money Supply", "Asset", "Something owned or controlled, such as reserves, loans, or securities on a bank balance sheet."],
+          ["4.4 Banking and Money Supply", "Liability", "Something owed, such as a bank's obligation to depositors."],
+          ["4.5 The Money Market", "Money market", "The model where money demand and money supply determine the nominal interest rate."],
+          ["4.5 The Money Market", "Money demand", "The public's desire to hold money as a medium of exchange or store of value."],
+          ["4.5 The Money Market", "Money supply in the money market", "The vertical quantity of money supplied by the central bank and banking system in the money market model."],
+          ["4.6 Monetary Policy", "Central bank", "A government-established institution that regulates banks and conducts monetary policy."],
+          ["4.6 Monetary Policy", "Federal Reserve", "The central bank of the United States."],
+          ["4.6 Monetary Policy", "Open market operations", "Central bank buying and selling of government securities to change the monetary base or reserves."],
+          ["4.6 Monetary Policy", "Discount rate", "The administered interest rate the Federal Reserve charges banks for direct reserve loans."],
+          ["4.6 Monetary Policy", "Administered interest rates", "Interest rates set directly by the central bank."],
+          ["4.6 Monetary Policy", "Interest on reserve", "The administered interest rate paid to banks on reserves held at the central bank."],
+          ["4.6 Monetary Policy", "Federal funds rate", "The overnight interest rate banks charge each other for reserve loans; the U.S. policy rate."],
+          ["4.6 Monetary Policy", "Policy rate", "The overnight interbank rate targeted by the central bank to influence short-term rates."],
+          ["4.6 Monetary Policy", "Limited reserves", "A monetary policy framework in which changes in reserves influence the policy rate."],
+          ["4.6 Monetary Policy", "Ample reserves", "A monetary policy framework in which reserves are abundant, so administered rates guide the policy rate."],
+          ["4.7 Loanable Funds Market", "Loanable funds market", "The market where savers and borrowers interact to determine the real interest rate."],
+          ["4.7 Loanable Funds Market", "National savings", "The total supply of savings available for investment, including private and public savings in a closed economy."],
+          ["4.7 Loanable Funds Market", "Private savings", "Household savings plus firms' retained earnings."],
+          ["4.7 Loanable Funds Market", "Public savings", "Government budget surpluses; negative public savings occurs with deficits."],
+          ["4.7 Loanable Funds Market", "Capital inflow", "Savings entering a country from abroad."],
+          ["4.7 Loanable Funds Market", "Capital outflow", "Savings leaving a country for foreign assets."]
+        ]
+      },
+      {
+        id: 5,
+        title: "Unit 5: Long-Run Consequences of Stabilization Policies",
+        subtitle: "Policy combinations, Phillips curve, inflation, deficits, debt, crowding out, and growth.",
+        topics: [
+          "5.1 Fiscal and Monetary Policy Actions",
+          "5.2 The Phillips Curve",
+          "5.3 Money Growth and Inflation",
+          "5.4 Government Deficits and National Debt",
+          "5.5 Crowding Out",
+          "5.6 Economic Growth",
+          "5.7 Public Policy and Economic Growth"
+        ],
+        terms: [
+          ["5.1 Fiscal and Monetary Policy Actions", "Policy mix", "A combination of fiscal and monetary policy actions used to influence AD, output, price level, and interest rates."],
+          ["5.1 Fiscal and Monetary Policy Actions", "Expansionary policy", "Fiscal or monetary policy designed to increase aggregate demand and move output toward full employment."],
+          ["5.1 Fiscal and Monetary Policy Actions", "Contractionary policy", "Fiscal or monetary policy designed to decrease aggregate demand and reduce inflationary pressure."],
+          ["5.2 The Phillips Curve", "Short-run Phillips curve", "A downward-sloping curve showing the short-run trade-off between inflation and unemployment when expectations are constant."],
+          ["5.2 The Phillips Curve", "Long-run Phillips curve", "A vertical curve at the natural rate of unemployment, showing no long-run trade-off between inflation and unemployment."],
+          ["5.2 The Phillips Curve", "Natural rate of unemployment", "The unemployment rate consistent with full employment in the long run."],
+          ["5.2 The Phillips Curve", "Inflation expectations", "What people expect inflation to be; changes in expectations shift the short-run Phillips curve."],
+          ["5.2 The Phillips Curve", "Demand shock on SRPC", "A demand shock causes movement along the short-run Phillips curve."],
+          ["5.2 The Phillips Curve", "Supply shock on SRPC", "A supply shock shifts the short-run Phillips curve."],
+          ["5.3 Money Growth and Inflation", "Money growth", "An increase in the money supply that can create inflation when it exceeds real output growth."],
+          ["5.3 Money Growth and Inflation", "Quantity theory of money", "The idea that MV = PY, so excessive money growth raises the price level."],
+          ["5.3 Money Growth and Inflation", "Income velocity of money", "The rate at which money is used to purchase final output."],
+          ["5.4 Government Deficits and National Debt", "Budget deficit", "Government spending, transfers, and interest payments greater than tax revenue."],
+          ["5.4 Government Deficits and National Debt", "Budget surplus", "Tax revenue greater than government spending, transfers, and interest payments."],
+          ["5.4 Government Deficits and National Debt", "National debt", "The accumulation of past government budget deficits."],
+          ["5.5 Crowding Out", "Crowding out", "Government deficit borrowing raises real interest rates and reduces private investment."],
+          ["5.6 Economic Growth", "Economic growth", "An increase in real GDP per capita over time, shown by rightward shifts of LRAS and the PPC."],
+          ["5.6 Economic Growth", "GDP per capita", "Real economic output per person."],
+          ["5.6 Economic Growth", "Labor productivity", "Output produced per unit of labor."],
+          ["5.6 Economic Growth", "Aggregate production function", "A model showing how labor, capital, and technology combine to produce real GDP."],
+          ["5.6 Economic Growth", "Capital deepening", "An increase in physical capital per worker."],
+          ["5.6 Economic Growth", "Capital formation", "Investment that increases the stock of physical capital."],
+          ["5.6 Economic Growth", "Human capital", "Workers' education, skills, experience, and productive abilities."],
+          ["5.6 Economic Growth", "Infrastructure", "Public capital such as roads, bridges, power systems, water systems, and communications networks."],
+          ["5.7 Public Policy and Economic Growth", "Supply-side fiscal policy", "Policies that encourage saving, investment, labor productivity, and long-run economic growth."]
+        ]
+      },
+      {
+        id: 6,
+        title: "Unit 6: Open Economy - International Trade and Finance",
+        subtitle: "Balance of payments, exchange rates, foreign exchange markets, net exports, and capital flows.",
+        topics: [
+          "6.1 Balance of Payments Accounts",
+          "6.2 Exchange Rates",
+          "6.3 Foreign Exchange Market",
+          "6.4 Changes in the Foreign Exchange Market",
+          "6.5 Foreign Exchange and Net Exports",
+          "6.6 Real Interest Rates and Capital Flows"
+        ],
+        terms: [
+          ["6.1 Balance of Payments Accounts", "Balance of payments", "An accounting system that records a country's international transactions over a period."],
+          ["6.1 Balance of Payments Accounts", "Current account", "The account that records net exports, net income from abroad, and net transfers."],
+          ["6.1 Balance of Payments Accounts", "Capital and financial account", "The account that records financial capital transfers and purchases or sales of assets between countries."],
+          ["6.1 Balance of Payments Accounts", "Balance of trade", "Exports minus imports; the net exports portion of the current account."],
+          ["6.1 Balance of Payments Accounts", "Net transfers", "Transfers received from abroad minus transfers sent abroad."],
+          ["6.1 Balance of Payments Accounts", "Financial capital inflow", "Foreign purchases of domestic financial assets, recorded as a CFA surplus."],
+          ["6.1 Balance of Payments Accounts", "Financial capital outflow", "Domestic purchases of foreign financial assets, recorded as a CFA deficit."],
+          ["6.2 Exchange Rates", "Exchange rate", "The value of one country's currency in terms of another country's currency."],
+          ["6.2 Exchange Rates", "Appreciation", "An increase in a currency's exchange rate or international value."],
+          ["6.2 Exchange Rates", "Depreciation", "A decrease in a currency's exchange rate or international value."],
+          ["6.3 Foreign Exchange Market", "Foreign exchange market", "The market where currencies are exchanged and equilibrium exchange rates are determined."],
+          ["6.3 Foreign Exchange Market", "Demand for currency", "Demand arising when foreigners want a country's goods, services, or financial assets."],
+          ["6.3 Foreign Exchange Market", "Supply of currency", "Supply arising when domestic buyers need foreign currency to buy foreign goods, services, or assets."],
+          ["6.3 Foreign Exchange Market", "Equilibrium exchange rate", "The exchange rate where quantity of a currency demanded equals quantity supplied."],
+          ["6.4 Changes in the Foreign Exchange Market", "Tariff", "A tax on imports."],
+          ["6.4 Changes in the Foreign Exchange Market", "Quota", "A legal limit on imports."],
+          ["6.5 Foreign Exchange and Net Exports", "Currency value and net exports", "Currency appreciation tends to reduce net exports; depreciation tends to increase net exports."],
+          ["6.6 Real Interest Rates and Capital Flows", "Real interest rates and capital flows", "Financial capital tends to move toward countries with relatively higher real interest rates."]
+        ]
+      }
+    ];
+
+    const state = {
+      unitId: 1,
+      topic: "All",
+      selectedTerm: null,
+      selectedDefinition: null,
+      matched: new Set(),
+      definitionOrder: [],
+      resolving: false,
+      startedAt: 0,
+      elapsedSeconds: 0,
+      timerRunning: false,
+      completed: false
+    };
+
+    const morandiPalette = [
+      "#eee4dd",
+      "#e5ecdf",
+      "#e3e8ef",
+      "#efe5ce",
+      "#eadde3",
+      "#deecea",
+      "#ece8d8",
+      "#e7e2ee",
+      "#eadfd7",
+      "#e2eadc"
+    ];
+    const praiseMessages = [
+      "Excellent!",
+      "Unbelievable!",
+      "Great match!",
+      "Well done!",
+      "Perfect pair!",
+      "You got it!"
+    ];
+
+    const unitList = document.getElementById("unitList");
+    const unitTitle = document.getElementById("unitTitle");
+    const unitSubtitle = document.getElementById("unitSubtitle");
+    const topicFilter = document.getElementById("topicFilter");
+    const gameBoard = document.getElementById("gameBoard");
+    const connectionLayer = document.getElementById("connectionLayer");
+    const feedback = document.getElementById("feedback");
+    const termCards = document.getElementById("termCards");
+    const definitionCards = document.getElementById("definitionCards");
+    const scoreText = document.getElementById("scoreText");
+    const timerText = document.getElementById("timerText");
+    const meterFill = document.getElementById("meterFill");
+    const bgMusic = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicBtn");
+    const answerDialog = document.getElementById("answerDialog");
+    const answerTitle = document.getElementById("answerTitle");
+    const answerKey = document.getElementById("answerKey");
+    let feedbackTimer = null;
+    let audioContext = null;
+    let timerInterval = null;
+    let musicRequested = true;
+
+    function currentUnit() {
+      return units.find(unit => unit.id === state.unitId);
+    }
+
+    function enrichedTerms(unit) {
+      return unit.terms.map((item, index) => ({
+        id: `${unit.id}-${index}`,
+        topic: item[0],
+        term: item[1],
+        definition: item[2]
+      }));
+    }
+
+    function visibleTerms() {
+      const terms = enrichedTerms(currentUnit());
+      return state.topic === "All" ? terms : terms.filter(item => item.topic === state.topic);
+    }
+
+    function colorFor(item, side, visibleIndex) {
+      const pairIndex = Number(item.id.split("-")[1]);
+      const baseIndex = Number.isFinite(pairIndex) ? pairIndex : visibleIndex;
+      const offset = side === "definition" ? 3 : 0;
+      return morandiPalette[(baseIndex + offset) % morandiPalette.length];
+    }
+
+    function shuffle(items) {
+      const copy = [...items];
+      for (let i = copy.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function resetBoard(keepOrder = false) {
+      state.selectedTerm = null;
+      state.selectedDefinition = null;
+      state.matched = new Set();
+      state.resolving = false;
+      state.completed = false;
+      clearConnection();
+      if (!keepOrder) {
+        state.definitionOrder = shuffle(visibleTerms().map(item => item.id));
+      }
+      startTimer();
+      renderBoard();
+    }
+
+    function renderUnits() {
+      unitList.innerHTML = "";
+      units.forEach(unit => {
+        const button = document.createElement("button");
+        button.className = `unit-tab${unit.id === state.unitId ? " active" : ""}`;
+        button.type = "button";
+        button.innerHTML = `
+          <span class="unit-number">${unit.id}</span>
+          <span>
+            <span class="unit-name">${unit.title.replace(`Unit ${unit.id}: `, "")}</span>
+            <span class="unit-count">${unit.terms.length} concepts</span>
+          </span>
+        `;
+        button.addEventListener("click", () => {
+          state.unitId = unit.id;
+          state.topic = "All";
+          render();
+          resetBoard();
+        });
+        unitList.appendChild(button);
+      });
+    }
+
+    function renderTopics() {
+      const unit = currentUnit();
+      const chips = ["All", ...unit.topics];
+      topicFilter.innerHTML = "";
+      chips.forEach(topic => {
+        const button = document.createElement("button");
+        button.className = `chip${topic === state.topic ? " active" : ""}`;
+        button.type = "button";
+        button.textContent = topic === "All" ? "All topics" : topic;
+        button.addEventListener("click", () => {
+          state.topic = topic;
+          resetBoard();
+          renderTopics();
+        });
+        topicFilter.appendChild(button);
+      });
+    }
+
+    function clearConnection() {
+      connectionLayer.innerHTML = "";
+    }
+
+    function formatTime(totalSeconds) {
+      const minutes = Math.floor(totalSeconds / 60).toString().padStart(2, "0");
+      const seconds = (totalSeconds % 60).toString().padStart(2, "0");
+      return `${minutes}:${seconds}`;
+    }
+
+    function updateTimerDisplay() {
+      if (state.timerRunning) {
+        state.elapsedSeconds = Math.floor((Date.now() - state.startedAt) / 1000);
+      }
+      timerText.textContent = formatTime(state.elapsedSeconds);
+    }
+
+    function startTimer() {
+      window.clearInterval(timerInterval);
+      state.startedAt = Date.now();
+      state.elapsedSeconds = 0;
+      state.timerRunning = true;
+      updateTimerDisplay();
+      timerInterval = window.setInterval(updateTimerDisplay, 1000);
+    }
+
+    function stopTimer() {
+      if (!state.timerRunning) return;
+      updateTimerDisplay();
+      state.timerRunning = false;
+      window.clearInterval(timerInterval);
+    }
+
+    function showFeedback(message, type) {
+      window.clearTimeout(feedbackTimer);
+      feedback.textContent = message;
+      feedback.className = `feedback ${type} show`;
+      feedbackTimer = window.setTimeout(() => {
+        feedback.classList.remove("show");
+      }, 920);
+    }
+
+    function getAudioContext() {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return null;
+      if (!audioContext) audioContext = new AudioContextClass();
+      return audioContext;
+    }
+
+    function playToneSequence(frequencies, duration = 0.11, volume = 0.08) {
+      const context = getAudioContext();
+      if (!context) return;
+      if (context.state === "suspended") context.resume();
+
+      const now = context.currentTime;
+      frequencies.forEach((frequency, index) => {
+        const start = now + index * duration;
+        const oscillator = context.createOscillator();
+        const gain = context.createGain();
+        oscillator.type = "sine";
+        oscillator.frequency.setValueAtTime(frequency, start);
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.exponentialRampToValueAtTime(volume, start + 0.018);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+        oscillator.connect(gain);
+        gain.connect(context.destination);
+        oscillator.start(start);
+        oscillator.stop(start + duration + 0.02);
+      });
+    }
+
+    function playSuccessSound() {
+      playToneSequence([523.25, 659.25, 783.99], 0.105, 0.075);
+    }
+
+    function playErrorSound() {
+      playToneSequence([220, 164.81], 0.13, 0.07);
+    }
+
+    function updateMusicButton() {
+      musicBtn.classList.toggle("active", musicRequested && !bgMusic.paused);
+      musicBtn.textContent = musicRequested && !bgMusic.paused ? "Music On" : "Music";
+    }
+
+    async function playMusic() {
+      musicRequested = true;
+      bgMusic.volume = 0.28;
+      try {
+        await bgMusic.play();
+      } catch (error) {
+        musicRequested = false;
+      }
+      updateMusicButton();
+    }
+
+    function pauseMusic() {
+      musicRequested = false;
+      bgMusic.pause();
+      updateMusicButton();
+    }
+
+    function toggleMusic() {
+      if (bgMusic.paused) {
+        playMusic();
+      } else {
+        pauseMusic();
+      }
+    }
+
+    function cardCenter(card) {
+      const boardRect = gameBoard.getBoundingClientRect();
+      const cardRect = card.getBoundingClientRect();
+      return {
+        x: cardRect.left - boardRect.left + cardRect.width / 2,
+        y: cardRect.top - boardRect.top + cardRect.height / 2
+      };
+    }
+
+    function drawConnection(termId, definitionId, status) {
+      const termCard = termCards.querySelector(`[data-id="${termId}"]`);
+      const definitionCard = definitionCards.querySelector(`[data-id="${definitionId}"]`);
+      if (!termCard || !definitionCard) return;
+
+      const start = cardCenter(termCard);
+      const end = cardCenter(definitionCard);
+      connectionLayer.setAttribute("viewBox", `0 0 ${gameBoard.clientWidth} ${gameBoard.clientHeight}`);
+      connectionLayer.innerHTML = "";
+
+      const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+      line.setAttribute("x1", start.x);
+      line.setAttribute("y1", start.y);
+      line.setAttribute("x2", end.x);
+      line.setAttribute("y2", end.y);
+      line.setAttribute("class", status === "correct" ? "correct-line" : "wrong-line");
+      connectionLayer.appendChild(line);
+    }
+
+    function select(type, id) {
+      if (state.resolving || state.matched.has(id)) return;
+      if (type === "term") {
+        state.selectedTerm = state.selectedTerm === id ? null : id;
+      } else {
+        state.selectedDefinition = state.selectedDefinition === id ? null : id;
+      }
+
+      if (state.selectedTerm && state.selectedDefinition) {
+        if (state.selectedTerm === state.selectedDefinition) {
+          const matchedId = state.selectedTerm;
+          state.resolving = true;
+          drawConnection(matchedId, matchedId, "correct");
+          markResolving(matchedId, matchedId, true);
+          showFeedback(praiseMessages[Math.floor(Math.random() * praiseMessages.length)], "success");
+          playSuccessSound();
+          state.selectedTerm = null;
+          state.selectedDefinition = null;
+          window.setTimeout(() => {
+            state.matched.add(matchedId);
+            state.resolving = false;
+            clearConnection();
+            renderBoard();
+            if (state.matched.size === visibleTerms().length) {
+              state.completed = true;
+              stopTimer();
+              showFeedback(`Finished in ${formatTime(state.elapsedSeconds)}!`, "success");
+            }
+          }, 430);
+          return;
+        } else {
+          const wrongTerm = state.selectedTerm;
+          const wrongDefinition = state.selectedDefinition;
+          state.resolving = true;
+          drawConnection(wrongTerm, wrongDefinition, "wrong");
+          showFeedback("Try again!", "error");
+          playErrorSound();
+          state.selectedTerm = null;
+          state.selectedDefinition = null;
+          renderBoard(wrongTerm, wrongDefinition);
+          window.setTimeout(() => {
+            state.resolving = false;
+            clearConnection();
+            renderBoard();
+          }, 520);
+          return;
+        }
+      }
+      renderBoard();
+    }
+
+    function markResolving(termId, definitionId, correct) {
+      const className = correct ? "solving" : "wrong";
+      termCards.querySelector(`[data-id="${termId}"]`)?.classList.add(className);
+      definitionCards.querySelector(`[data-id="${definitionId}"]`)?.classList.add(className);
+    }
+
+    function renderBoard(wrongTerm = null, wrongDefinition = null) {
+      const terms = visibleTerms();
+      const byId = new Map(terms.map(item => [item.id, item]));
+      const ids = terms.map(item => item.id);
+      state.matched.forEach(id => {
+        if (!byId.has(id)) state.matched.delete(id);
+      });
+      if (state.definitionOrder.length === 0 || state.definitionOrder.some(id => !byId.has(id)) || state.definitionOrder.length !== ids.length) {
+        state.definitionOrder = shuffle(ids);
+      }
+
+      termCards.innerHTML = "";
+      terms.filter(item => !state.matched.has(item.id)).forEach((item, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = [
+          "card",
+          state.selectedTerm === item.id ? "selected" : "",
+          wrongTerm === item.id ? "wrong" : ""
+        ].filter(Boolean).join(" ");
+        button.dataset.id = item.id;
+        button.style.setProperty("--card-bg", colorFor(item, "term", index));
+        button.disabled = state.resolving;
+        button.innerHTML = `<span class="topic">${item.topic}</span><span class="term">${item.term}</span>`;
+        button.addEventListener("click", () => select("term", item.id));
+        termCards.appendChild(button);
+      });
+
+      definitionCards.innerHTML = "";
+      state.definitionOrder.map(id => byId.get(id)).filter(item => item && !state.matched.has(item.id)).forEach((item, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = [
+          "card",
+          state.selectedDefinition === item.id ? "selected" : "",
+          wrongDefinition === item.id ? "wrong" : ""
+        ].filter(Boolean).join(" ");
+        button.dataset.id = item.id;
+        button.style.setProperty("--card-bg", colorFor(item, "definition", index));
+        button.disabled = state.resolving;
+        button.innerHTML = `<span class="definition">${item.definition}</span>`;
+        button.addEventListener("click", () => select("definition", item.id));
+        definitionCards.appendChild(button);
+      });
+
+      const done = state.matched.size;
+      const total = terms.length || 1;
+      scoreText.textContent = `${done}/${terms.length} matched`;
+      meterFill.style.width = `${Math.round((done / total) * 100)}%`;
+    }
+
+    function showAnswers() {
+      const terms = visibleTerms();
+      answerTitle.textContent = `${currentUnit().title} Answer Key`;
+      answerKey.innerHTML = "";
+      terms.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "answer-row";
+        row.innerHTML = `<span class="topic">${item.topic}</span><strong>${item.term}</strong><span>${item.definition}</span>`;
+        answerKey.appendChild(row);
+      });
+      answerDialog.showModal();
+    }
+
+    function render() {
+      const unit = currentUnit();
+      unitTitle.textContent = unit.title;
+      unitSubtitle.textContent = unit.subtitle;
+      renderUnits();
+      renderTopics();
+      renderBoard();
+    }
+
+    document.getElementById("shuffleBtn").addEventListener("click", () => {
+      state.definitionOrder = shuffle(visibleTerms().map(item => item.id));
+      renderBoard();
+    });
+    document.getElementById("resetBtn").addEventListener("click", () => resetBoard(true));
+    musicBtn.addEventListener("click", toggleMusic);
+    document.addEventListener("pointerdown", event => {
+      if (event.target.closest("#musicBtn")) return;
+      if (musicRequested && bgMusic.paused) playMusic();
+    }, { once: true });
+    bgMusic.addEventListener("play", updateMusicButton);
+    bgMusic.addEventListener("pause", updateMusicButton);
+    document.getElementById("answerBtn").addEventListener("click", showAnswers);
+    document.getElementById("closeDialog").addEventListener("click", () => answerDialog.close());
+
+    render();
+    resetBoard();
+  </script>
+</body>
+</html>

@@ -2,6 +2,14 @@
 
 静态 AP 宏观经济选择题练习网页。当前题库包含 162 道已确认选择题，支持本地打开和 GitHub Pages 部署。
 
+## Matching Game
+
+AP Macroeconomics key concept matching game:
+
+```text
+https://pjmarymeer-lab.github.io/macro-MCQ-practice/macro-matching-game/
+```
+
 ## 功能
 
 - Unit / Topic 筛选
